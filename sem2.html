@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Whack-a-Mole V4 Epic</title>
+  <link rel="stylesheet" href="sem2.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="light">
+
+  <div id="main-menu" class="screen active">
+    <!-- Same as before -->
+    <div class="menu-box glass-panel">
+      <h1>🐹 Whack-a-Mole Arcade</h1>
+      <div class="settings-group">
+        <label>Game Mode</label>
+        <div class="button-group" id="mode-select">
+          <button class="sel-btn active" data-val="time">⏱️ Time Attack</button>
+          <button class="sel-btn" data-val="survival">🔥 Survival</button>
+        </div>
+      </div>
+      <div class="settings-group">
+        <label>Difficulty</label>
+        <div class="button-group" id="diff-select">
+          <button class="sel-btn" data-val="easy">Easy</button>
+          <button class="sel-btn active" data-val="medium">Med</button>
+          <button class="sel-btn" data-val="hard">Hard</button>
+        </div>
+      </div>
+      <div class="settings-group">
+        <label>Theme</label>
+        <div class="button-group" id="theme-select">
+          <button class="sel-btn active" data-val="light" id="theme-light">☀️ Light</button>
+          <button class="sel-btn" data-val="dark" id="theme-dark">🌙 Dark</button>
+          <button class="sel-btn locked" data-val="forest" id="theme-forest">🔒 Forest</button>
+          <button class="sel-btn locked" data-val="neon" id="theme-neon">🔒 Neon</button>
+        </div>
+        <small style="color:rgba(255,255,255,0.7); display:block; margin-top:5px;">Lock: Score 40 (Forest), 80 (Neon)</small>
+      </div>
+      
+      <button id="startGameBtn" class="action-btn">🚀 P L A Y</button>
+      <div class="high-score-display">Best Score: <span id="menu-highscore">0</span></div>
+    </div>
+  </div>
+
+  <div id="game-screen" class="screen">
+    <div class="game-container" id="game-container-inner">
+      <div class="dashboard">
+        <div class="dash-panel glass-panel" id="score-panel">
+          <div class="label">Score</div>
+          <div id="score">0</div>
+          <div id="combo-display" class="combo-hidden">x1</div>
+        </div>
+        
+        <div class="dash-panel glass-panel center-panel" style="position:relative">
+          <h2 class="title" style="margin-bottom:0px;">🐹 Whack-a-Mole</h2>
+          <div id="powerup-status" style="color:#00e5ff; font-weight:bold; height:20px; text-shadow:1px 1px 0px #000;"></div>
+        </div>
+
+        <div class="dash-panel glass-panel" id="time-panel">
+          <div class="label" id="time-label-text">Time</div>
+          <div id="time">30</div>
+        </div>
+      </div>
+
+      <div id="bonus-alert" class="hidden">BONUS ROUND!</div>
+
+      <div class="game-board">
+        <div class="hole" id="hole1"><div class="mole"></div></div>
+        <div class="hole" id="hole2"><div class="mole"></div></div>
+        <div class="hole" id="hole3"><div class="mole"></div></div>
+        <div class="hole" id="hole4"><div class="mole"></div></div>
+        <div class="hole" id="hole5"><div class="mole"></div></div>
+        <div class="hole" id="hole6"><div class="mole"></div></div>
+        <div class="hole" id="hole7"><div class="mole"></div></div>
+        <div class="hole" id="hole8"><div class="mole"></div></div>
+        <div class="hole" id="hole9"><div class="mole"></div></div>
+        <div class="hole" id="hole10"><div class="mole"></div></div>
+        <div class="hole" id="hole11"><div class="mole"></div></div>
+        <div class="hole" id="hole12"><div class="mole"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-over-screen" class="screen">
+    <div class="game-over-content glass-panel" style="max-width: 550px">
+      <h3 id="performance-rank">Beginner 😅</h3>
+      <div style="position:relative;">
+         <div id="highscore-badge" class="hidden">🏆 NEW HIGH SCORE!</div>
+         <h1 id="final-score-anim">0</h1>
+      </div>
+      <p id="smart-feedback">Try clicking faster!</p>
+
+      <div id="unlock-toast" class="hidden"></div>
+
+      <div class="stats-grid" id="stats-grid-container" style="margin-top:0px;">
+        <div class="stat-box">
+          <span>Best Score</span>
+          <strong id="final-highscore">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Accuracy</span>
+          <strong id="final-accuracy">0%</strong>
+        </div>
+        <div class="stat-box">
+          <span>Best Combo</span>
+          <strong id="final-combo">x1</strong>
+        </div>
+        <div class="stat-box">
+          <span>Hits/Miss</span>
+          <strong id="final-hits">0/0</strong>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; margin-top:20px;">
+        <button id="playAgainBtn" class="action-btn" style="background:#4cd137; margin-top:0;">🔄 Play Again</button>
+        <button id="homeBtn" class="action-btn" style="background:#e1b12c; margin-top:0;">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hammer-layer"></div>
+  <div id="particle-layer"></div>
+  <div id="freeze-flash-layer"></div>
+
+  <script src="sem2.js"></script>
+</body>
+</html>
